@@ -1,161 +1,66 @@
 <!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portal de acceso de AESEMI">
-  <title>Portal AESEMI</title>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0b3b48">
+    <meta name="description" content="Guía familiar offline para el viaje Entre acantilados y mareas.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Trotamundos">
+    <title>Familia Trotamundos</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./assets/icons/app-icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="./assets/icons/app-icon.png">
+    <link rel="preload" href="./assets/images/familia-costa-placeholder.png" as="image" fetchpriority="high">
+    <link rel="stylesheet" href="./css/tokens.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/views.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
 
-  <style>
-    :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --text: #182033;
-      --muted: #667085;
-      --primary: #163c73;
-      --primary-hover: #0f2f5d;
-      --border: #e4e8ef;
-    }
+    <div id="welcome" class="welcome" aria-labelledby="welcome-title" hidden></div>
 
-    * {
-      box-sizing: border-box;
-    }
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#/inicio" aria-label="Familia Trotamundos, ir al inicio">
+          <img src="./assets/icons/app-icon.png" alt="" width="40" height="40">
+          <span>
+            <strong>Familia Trotamundos</strong>
+            <small id="trip-status">Preparando la aventura</small>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <span id="network-status" class="network-status" role="status" aria-live="polite"></span>
+          <button id="install-button" class="icon-button install-trigger" type="button" hidden>
+            <span aria-hidden="true">⇩</span>
+            <span class="sr-only">Instalar aplicación</span>
+          </button>
+        </div>
+      </header>
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      font-family: Inter, Arial, Helvetica, sans-serif;
-      background:
-        radial-gradient(circle at top left, rgba(22, 60, 115, 0.10), transparent 35%),
-        var(--bg);
-      color: var(--text);
-    }
+      <nav class="desktop-nav" aria-label="Navegación principal"></nav>
 
-    .card {
-      width: min(720px, 100%);
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 48px;
-      box-shadow: 0 18px 50px rgba(22, 32, 51, 0.10);
-      text-align: center;
-    }
+      <main id="main-content" tabindex="-1">
+        <div id="app-view" aria-live="polite"></div>
+      </main>
 
-    .logo {
-      width: 84px;
-      height: 84px;
-      margin: 0 auto 24px;
-      display: grid;
-      place-items: center;
-      border-radius: 22px;
-      background: var(--primary);
-      color: white;
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
-
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      line-height: 1.05;
-    }
-
-    .subtitle {
-      margin: 0 auto 30px;
-      max-width: 560px;
-      color: var(--muted);
-      font-size: 1.05rem;
-      line-height: 1.65;
-    }
-
-    .actions {
-      display: grid;
-      gap: 14px;
-      max-width: 420px;
-      margin: 0 auto;
-    }
-
-    .button {
-      display: block;
-      width: 100%;
-      padding: 15px 22px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 700;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .button-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .button-primary:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-    }
-
-    .button-secondary {
-      background: #fff;
-      color: var(--primary);
-      border: 1px solid var(--border);
-    }
-
-    .button-secondary:hover {
-      background: #f8fafc;
-      transform: translateY(-1px);
-    }
-
-    footer {
-      margin-top: 34px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 560px) {
-      .card {
-        padding: 32px 22px;
-      }
-    }
-  </style>
-</head>
-
-<body>
-  <main class="card">
-    <div class="logo" aria-label="AESEMI">AE</div>
-
-    <h1>Portal AESEMI</h1>
-
-    <p class="subtitle">
-      Acceso a los recursos internos y al portal de archivos de
-      la Asociación Española de la Industria de Semiconductores.
-    </p>
-
-    <div class="actions">
-      <a
-        class="button button-primary"
-        href="https://aeseminas.synology.me:5001/files/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Acceder a archivos
-      </a>
-
-      <a
-        class="button button-secondary"
-        href="mailto:info@aesemi.es"
-      >
-        Contactar con AESEMI
-      </a>
+      <nav class="bottom-nav" aria-label="Navegación principal"></nav>
     </div>
 
-    <footer>
-      © 2026 AESEMI · Acceso reservado a personal autorizado
-    </footer>
-  </main>
-</body>
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <div id="update-banner" class="update-banner" hidden>
+      <p>Hay una versión nueva de la guía.</p>
+      <button type="button" data-update-app>Actualizar</button>
+    </div>
+
+    <noscript>
+      <div class="noscript">Esta guía necesita JavaScript para mostrar el itinerario y guardar tus notas.</div>
+    </noscript>
+    <script type="module" src="./js/app.js"></script>
+  </body>
 </html>
