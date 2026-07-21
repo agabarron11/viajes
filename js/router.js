@@ -1,4 +1,4 @@
-const routes = new Set(["inicio", "ruta", "destinos", "alojamientos", "mas"]);
+const routes = new Set(["inicio", "ruta", "destinos", "alojamientos", "mas", "instalar"]);
 
 export function getRoute() {
   const raw = location.hash.replace(/^#\/?/, "");

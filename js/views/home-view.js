@@ -30,6 +30,7 @@ export function renderHome(requestedDate) {
   const stay = relevantStay(day);
   const mapUrl = places[0]?.mapUrl ?? stay?.mapUrl;
   const reservation = day.reservation;
+  const weatherPlace = places[0] ?? { coordinates: day.weatherCoordinates ?? stay?.coordinates, name: day.weatherLabel ?? stay?.address[1] };
 
   return `
     <div class="home-layout">
@@ -60,7 +61,7 @@ export function renderHome(requestedDate) {
             ${reservation ? `<div class="card ${reservation.time ? "" : "empty-state"}"><strong>${reservation.label}</strong><br><span class="meta">${reservation.time ?? "Horario pendiente de confirmar"}</span></div>` : ""}
           </div>
           <div class="grid grid-2 section">
-            <div id="weather-card" class="card" data-weather-place="${places[0]?.name ?? stay?.address[1] ?? tripData.flights[0].destination.city}" data-weather-date="${day.date}">
+            <div id="weather-card" class="card" data-weather-latitude="${weatherPlace.coordinates.latitude}" data-weather-longitude="${weatherPlace.coordinates.longitude}" data-weather-label="${weatherPlace.name}" data-weather-date="${day.date}">
               <p class="page-eyebrow">Meteo</p>
               <div class="weather"><span class="weather-icon" aria-hidden="true">◌</span><div><strong>Consultando…</strong><br><span class="meta">Previsión del día</span></div></div>
             </div>
@@ -75,14 +76,18 @@ export function renderHome(requestedDate) {
     </div>
 
     <section class="section" aria-labelledby="checklist-title">
-      <div class="section-heading"><div><p class="page-eyebrow">A mano</p><h2 id="checklist-title">Checklist del día</h2></div><span class="pill">Se guarda en este dispositivo</span></div>
+      <div class="section-heading"><div><p class="page-eyebrow">A mano</p><h2 id="checklist-title">Checklist compartido</h2></div><span class="pill sync-status" data-sync-status>Sincronizando…</span></div>
       <div class="card">${checklistMarkup(day.date, store.getChecklist(day.date))}</div>
     </section>
 
-    <section class="section" aria-labelledby="restaurant-title">
-      <div class="section-heading"><div><p class="page-eyebrow">Para sentarse a la mesa</p><h2 id="restaurant-title">Dónde comer</h2></div></div>
-      <div class="grid grid-2">
-        ${tripData.restaurants.categories.map((category) => `<article class="card"><span class="pill pill-warning">Por decidir</span><h3>${category}</h3><p class="meta">Preparado para añadir una recomendación sin cambiar la aplicación.</p></article>`).join("")}
+    <section class="section" aria-labelledby="recommendations-title">
+      <div class="section-heading"><div><p class="page-eyebrow">Elegido para esta jornada</p><h2 id="recommendations-title">Recomendaciones</h2></div></div>
+      <div class="grid grid-2 recommendation-grid">
+        ${places.flatMap((place) => place.recommendations.map((item) => `<article class="card recommendation-card">
+          <div class="chip-list"><span class="pill">${item.type}</span>${item.price ? `<span class="pill pill-warning">${item.price}</span>` : ""}</div>
+          <h3>${item.name}</h3><p class="meta">${item.detail}</p>
+          <a class="button button-secondary button-small" href="${item.mapUrl}" target="_blank" rel="noopener">Abrir en Maps ↗</a>
+        </article>`)).join("") || `<article class="card"><h3>Primera noche</h3><p class="meta">Compra algo sencillo antes de salir de Orly: la llegada al alojamiento será tarde.</p></article>`}
       </div>
     </section>`;
 }

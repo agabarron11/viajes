@@ -82,6 +82,6 @@ export function renderMore(requestedDate) {
 
     <section class="section" aria-labelledby="app-title">
       <div class="section-heading"><h2 id="app-title">La guía en tu móvil</h2></div>
-      <div class="card"><h3>Disponible incluso sin conexión</h3><p class="meta">Instálala para abrir el itinerario como una aplicación y conservarlo cuando no haya cobertura.</p><button class="button install-trigger" type="button" data-install-app>Instalar aplicación</button></div>
+      <div class="card"><h3>Disponible incluso sin conexión</h3><p class="meta">Instálala para abrir el itinerario como una aplicación y conservarlo cuando no haya cobertura.</p><a class="button install-trigger" href="#/instalar">Cómo instalarla</a></div>
     </section>`;
 }

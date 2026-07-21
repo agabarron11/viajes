@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "familia-trotamundos:weather:";
-const CACHE_TTL = 3 * 60 * 60 * 1000;
+const CACHE_TTL = 4 * 60 * 60 * 1000;
 
 const weatherCodes = {
   0: ["Despejado", "☀️"],
@@ -28,19 +28,12 @@ function writeCache(key, value) {
   try { localStorage.setItem(`${CACHE_PREFIX}${key}`, JSON.stringify({ savedAt: Date.now(), value })); } catch { /* Offline cache is optional. */ }
 }
 
-export async function getWeather(place, date) {
-  const key = `${place}:${date}`;
+export async function getWeather(location, date) {
+  const key = `${location.latitude}:${location.longitude}:${date}`;
   const fresh = readCache(key);
   if (fresh) return { ...fresh, cached: true };
 
   try {
-    const geocodeUrl = new URL("https://geocoding-api.open-meteo.com/v1/search");
-    geocodeUrl.search = new URLSearchParams({ name: place, count: "1", language: "es", format: "json", countryCode: "FR" });
-    const geocodeResponse = await fetch(geocodeUrl);
-    if (!geocodeResponse.ok) throw new Error("Geocoding unavailable");
-    const location = (await geocodeResponse.json()).results?.[0];
-    if (!location) throw new Error("Location not found");
-
     const forecastUrl = new URL("https://api.open-meteo.com/v1/forecast");
     forecastUrl.search = new URLSearchParams({
       latitude: String(location.latitude),
@@ -61,6 +54,7 @@ export async function getWeather(place, date) {
       max: Math.round(forecast.daily.temperature_2m_max[index]),
       min: Math.round(forecast.daily.temperature_2m_min[index]),
       rain: forecast.daily.precipitation_probability_max[index]
+      ,updatedAt: Date.now(), source: "Open-Meteo"
     };
     writeCache(key, value);
     return value;

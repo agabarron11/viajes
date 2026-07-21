@@ -1,4 +1,4 @@
-const CACHE_VERSION = "familia-trotamundos-v6";
+const CACHE_VERSION = "familia-trotamundos-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -19,6 +19,7 @@ const APP_SHELL = [
   "./js/components/checklist.js",
   "./js/services/storage-service.js",
   "./js/services/weather-service.js",
+  "./js/services/checklist-sync-service.js",
   "./js/utils/dates.js",
   "./js/utils/dom.js",
   "./js/views/home-view.js",
@@ -26,6 +27,7 @@ const APP_SHELL = [
   "./js/views/destinations-view.js",
   "./js/views/stays-view.js",
   "./js/views/more-view.js"
+  ,"./js/views/install-view.js"
 ];
 
 self.addEventListener("install", (event) => {

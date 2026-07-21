@@ -1,6 +1,6 @@
 # Familia Trotamundos
 
-PWA mobile first para organizar y disfrutar un viaje familiar. Funciona directamente con HTML, CSS y JavaScript nativos, sin framework ni proceso de compilación.
+PWA mobile first para organizar y disfrutar un viaje familiar. Funciona directamente con HTML, CSS y JavaScript nativos, sin framework ni proceso de compilación. Incluye meteo actualizada, checklist familiar compartido y recomendaciones prácticas para cada parada.
 
 ## Principios
 
@@ -14,7 +14,7 @@ PWA mobile first para organizar y disfrutar un viaje familiar. Funciona directam
 
 Toda la información específica de cada viaje se encuentra en `data/trip-data.js`. Para reutilizar la aplicación en otro viaje se modifica ese objeto, sin tocar las vistas.
 
-Los datos creados por cada persona —checklists, diario y estado de bienvenida— se guardan localmente en su navegador y no modifican la fuente del viaje.
+El diario y el estado de bienvenida se guardan localmente. El checklist conserva una copia local y se sincroniza mediante el identificador privado del viaje cuando hay conexión.
 
 ## Estructura
 

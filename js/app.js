@@ -10,6 +10,7 @@ import { renderHome, renderWelcome } from "./views/home-view.js";
 import { renderMore } from "./views/more-view.js";
 import { renderRoute } from "./views/route-view.js";
 import { renderStays } from "./views/stays-view.js";
+import { renderInstall } from "./views/install-view.js";
 
 const view = document.querySelector("#app-view");
 const welcome = document.querySelector("#welcome");
@@ -23,7 +24,8 @@ const renderers = {
   ruta: renderRoute,
   destinos: renderDestinations,
   alojamientos: renderStays,
-  mas: renderMore
+  mas: renderMore,
+  instalar: renderInstall
 };
 
 function render(route, shouldFocus = true) {
@@ -35,16 +37,25 @@ function render(route, shouldFocus = true) {
   document.title = `${route.name === "inicio" ? tripData.title : document.querySelector("h1")?.textContent} · ${tripData.brand}`;
   updateInstallButtons();
   hydrateWeather();
+  prioritizeInstallGuide();
   if (shouldFocus) focusMain();
 }
 
+function prioritizeInstallGuide() {
+  if (currentRoute.name !== "instalar") return;
+  const ua = navigator.userAgent.toLowerCase();
+  const platform = /iphone|ipad|ipod/.test(ua) ? "ios" : /android/.test(ua) ? "android" : "desktop";
+  document.querySelectorAll(`[data-platform="${platform}"]`).forEach((card) => card.classList.add("is-recommended"));
+}
+
 async function hydrateWeather() {
-  const card = document.querySelector("[data-weather-place]");
+  const card = document.querySelector("[data-weather-latitude]");
   if (!card) return;
-  const forecast = await getWeather(card.dataset.weatherPlace, card.dataset.weatherDate);
+  const forecast = await getWeather({ latitude: card.dataset.weatherLatitude, longitude: card.dataset.weatherLongitude }, card.dataset.weatherDate);
   if (!card.isConnected) return;
   if (forecast.max !== undefined) {
-    card.innerHTML = `<p class="page-eyebrow">Meteo</p><div class="weather"><span class="weather-icon" aria-hidden="true">${forecast.icon}</span><div><strong>${forecast.max}° / ${forecast.min}°</strong><br><span class="meta">${forecast.label} · ${forecast.rain}% lluvia${forecast.cached ? " · guardado" : ""}</span></div></div>`;
+    const updated = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(forecast.updatedAt));
+    card.innerHTML = `<p class="page-eyebrow">Meteo · ${card.dataset.weatherLabel}</p><div class="weather"><span class="weather-icon" aria-hidden="true">${forecast.icon}</span><div><strong>${forecast.max}° / ${forecast.min}°</strong><br><span class="meta">${forecast.label} · ${forecast.rain}% lluvia</span><br><span class="weather-source">Open-Meteo · actualizada ${updated}${forecast.cached ? " · guardada" : ""}</span></div></div>`;
   } else {
     card.innerHTML = `<p class="page-eyebrow">Meteo</p><div class="weather"><span class="weather-icon" aria-hidden="true">◌</span><div><strong>${forecast.label}</strong><br><span class="meta">Se actualizará cuando haya previsión</span></div></div>`;
   }
@@ -60,7 +71,7 @@ function updateInstallButtons() {
   document.querySelectorAll(".install-trigger").forEach((button) => {
     const installed = window.matchMedia("(display-mode: standalone)").matches;
     button.hidden = installed || (!deferredInstallPrompt && button.id === "install-button");
-    button.disabled = !deferredInstallPrompt && !installed;
+    button.disabled = false;
     if (!deferredInstallPrompt && !installed && button.dataset.installApp !== undefined) {
       button.textContent = "Instalación disponible desde el menú del navegador";
     }
@@ -81,6 +92,18 @@ async function promptInstall() {
 function rerenderWithoutFocus() {
   render(currentRoute, false);
 }
+
+function updateSyncStatus(status) {
+  const badge = document.querySelector("[data-sync-status]");
+  if (!badge) return;
+  badge.textContent = status === "synced" ? "✓ Compartido y sincronizado" : status === "syncing" ? "Sincronizando…" : "Pendiente · se conserva aquí";
+  badge.classList.toggle("pill-warning", status === "pending");
+}
+
+store.subscribe(({ syncStatus }) => {
+  if (syncStatus === "synced") rerenderWithoutFocus();
+  updateSyncStatus(syncStatus);
+});
 
 document.addEventListener("submit", (event) => {
   const form = event.target.closest("[data-check-form]");
@@ -125,7 +148,8 @@ document.addEventListener("click", (event) => {
     showToast(`El enlace de ${pending.dataset.pendingLink} está pendiente de añadir.`);
     return;
   }
-  if (event.target.closest("[data-install-app], #install-button")) promptInstall();
+  if (event.target.closest("[data-direct-install]")) { promptInstall(); return; }
+  if (event.target.closest("[data-install-app], #install-button")) location.hash = "#/instalar";
 });
 
 document.addEventListener("input", (event) => {
@@ -140,7 +164,7 @@ document.addEventListener("input", (event) => {
   }, 400);
 });
 
-window.addEventListener("online", () => { updateNetworkStatus(); showToast("Vuelves a tener conexión."); hydrateWeather(); });
+window.addEventListener("online", () => { updateNetworkStatus(); showToast("Vuelves a tener conexión."); hydrateWeather(); store.syncChecklists(); });
 window.addEventListener("offline", () => { updateNetworkStatus(); showToast("La guía seguirá disponible sin conexión."); });
 window.addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
@@ -158,6 +182,8 @@ if (!store.welcomed) {
 }
 
 startRouter((route) => render(route));
+store.syncChecklists();
+window.setInterval(() => store.syncChecklists(), 30000);
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {

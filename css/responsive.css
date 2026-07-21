@@ -5,6 +5,8 @@
   .hero-content { padding: 2rem; }
   .stat-grid { grid-template-columns: repeat(4, 1fr); }
   .welcome-content { padding: 3rem; }
+  .destination-detail { grid-template-columns: repeat(2, 1fr); }
+  .install-layout { grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 64rem) {
   .topbar { height: 5rem; padding-inline: 2rem; }
