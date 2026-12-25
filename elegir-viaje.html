@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es" class="locked">
-<head><style>html.locked body{visibility:hidden}</style><meta name="robots" content="noindex,nofollow"><script src="./gate.js?v=6"></script>
+<head><style>html.locked body{visibility:hidden}</style><meta name="robots" content="noindex,nofollow"><script src="./gate.js?v=7"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#193d3b">
@@ -14,7 +14,7 @@
   <script>
     (() => {
       if (!window.TROTAMUNDOS_AUTHORIZED) return;
-      const urls = { "navidad": "./selva-negra-2026/?v=6", "verano": "./entre-acantilados-y-mareas.html?v=6" };
+      const urls = { "navidad": "./selva-negra-2026/?v=7", "verano": "./entre-acantilados-y-mareas.html?v=7" };
       const forceChoose = location.pathname.endsWith("/elegir-viaje.html") || new URLSearchParams(location.search).has("elegir");
       if (forceChoose) return;
       let selected;
@@ -48,16 +48,16 @@
   <main>
     <div class="intro"><h1>¿Dónde nos vamos?</h1><p>Elige un viaje. Al volver a abrir la aplicación, te llevaremos al último que hayas seleccionado.</p></div>
     <div class="trips">
-      <a class="trip winter" data-trip="navidad" href="./selva-negra-2026/?v=6">
+      <a class="trip winter" data-trip="navidad" href="./selva-negra-2026/?v=7">
         <img class="cover" src="./selva-negra-2026/assets/colmar.jpg" alt="Casas alsacianas junto al canal de Colmar">
         <div class="body"><p class="season">Navidad 2026</p><h2>Alsacia y Selva Negra</h2><p class="region">Francia y Alemania</p><div class="meta"><span>25–31 dic. 2026</span><span>7 días</span></div><span class="action">Abrir viaje <span aria-hidden="true">→</span></span></div>
       </a>
-      <a class="trip summer" data-trip="verano" href="./entre-acantilados-y-mareas.html?v=6">
+      <a class="trip summer" data-trip="verano" href="./entre-acantilados-y-mareas.html?v=7">
         <img class="cover" src="./assets/images/familia-costa-placeholder.png" alt="Paisaje de la costa de Normandía">
         <div class="body"><p class="season">Verano 2026</p><h2>Entre acantilados y mareas</h2><p class="region">Normandía, Bretaña y valle del Loira</p><div class="meta"><span>24 jul. – 3 ago. 2026</span><span>11 días</span></div><span class="action">Abrir viaje <span aria-hidden="true">→</span></span></div>
       </a>
     </div>
-    <p class="foot">Tu elección se guarda en este dispositivo. Puedes volver aquí con <b>Cambiar viaje</b> desde cualquier guía.</p>
+    <p class="foot">Tu elección se guarda en este dispositivo. Puedes volver aquí desde el apartado <b>Más → Cambiar viaje</b> de cualquier guía.</p>
   <button id="lock-access" type="button" style="border:0;background:transparent;color:#50675e;text-decoration:underline;font:inherit;font-size:.83rem;padding:10px 0;cursor:pointer">Bloquear acceso</button>
   </main>
   <script>

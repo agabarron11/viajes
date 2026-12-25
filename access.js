@@ -6,7 +6,7 @@ const EXPECTED = "045b1ff980aea84cd0dc95436d5fbaec4881d91926fc62a285b07fd5d185af
 const ITERATIONS = 210000;
 const HEX = s => Uint8Array.from(s.match(/../g), x => parseInt(x, 16));
 const params = new URLSearchParams(location.search);
-const paths = {inicio:"./?v=6", elegir:"./elegir-viaje.html?v=6", navidad:"./selva-negra-2026/?v=6", verano:"./entre-acantilados-y-mareas.html?v=6"};
+const paths = {inicio:"./?v=7", elegir:"./elegir-viaje.html?v=7", navidad:"./selva-negra-2026/?v=7", verano:"./entre-acantilados-y-mareas.html?v=7"};
 function go() {
   const target = Object.hasOwn(paths, params.get("next")) ? params.get("next") : "inicio";
   const next = new URL(paths[target], location.href);

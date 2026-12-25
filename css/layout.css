@@ -6,8 +6,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 4.5rem;
-  padding: max(0.65rem, env(safe-area-inset-top)) 1rem 0.65rem;
+  height: calc(4.5rem + env(safe-area-inset-top,0px));
+  padding: calc(0.65rem + env(safe-area-inset-top,0px)) max(1rem,env(safe-area-inset-right,0px)) 0.65rem max(1rem,env(safe-area-inset-left,0px));
   background: color-mix(in srgb, var(--sand-100) 88%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--ink-900) 9%, transparent);
   backdrop-filter: blur(18px);

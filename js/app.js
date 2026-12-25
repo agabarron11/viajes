@@ -7,7 +7,7 @@ import { showToast, focusMain } from "./utils/dom.js";
 import { tripStatusLabel } from "./utils/dates.js";
 import { renderDestinations } from "./views/destinations-view.js";
 import { renderHome, renderWelcome } from "./views/home-view.js";
-import { renderMore } from "./views/more-view.js";
+import { renderMore } from "./views/more-view.js?v=7";
 import { renderRoute } from "./views/route-view.js";
 import { renderStays } from "./views/stays-view.js";
 import { renderInstall } from "./views/install-view.js";
@@ -178,7 +178,6 @@ updateNetworkStatus();
 
 if (!store.welcomed) {
   welcome.innerHTML = renderWelcome();
-  const back = document.createElement("a"); back.href="./elegir-viaje.html?v=6"; back.textContent="Cambiar viaje"; back.className="change-trip"; back.style.cssText="position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:200"; welcome.append(back);
   welcome.hidden = false;
   document.body.style.overflow = "hidden";
 }

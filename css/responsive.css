@@ -9,9 +9,9 @@
   .install-layout { grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 64rem) {
-  .topbar { height: 5rem; padding-inline: 2rem; }
+  .topbar { height: calc(5rem + env(safe-area-inset-top,0px)); padding-inline: 2rem; }
   .bottom-nav { display: none; }
-  .desktop-nav { position: sticky; z-index: 35; top: 5rem; display: flex; justify-content: center; gap: 0.35rem; padding: 0.5rem 2rem; background: color-mix(in srgb, var(--sand-100) 88%, transparent); backdrop-filter: blur(18px); }
+  .desktop-nav { position: sticky; z-index: 35; top: calc(5rem + env(safe-area-inset-top,0px)); display: flex; justify-content: center; gap: 0.35rem; padding: 0.5rem 2rem; background: color-mix(in srgb, var(--sand-100) 88%, transparent); backdrop-filter: blur(18px); }
   .desktop-nav .nav-link { display: flex; min-height: 2.8rem; padding: 0.55rem 1rem; font-size: 0.78rem; }
   .desktop-nav .nav-icon { width: 1.3rem; height: 1.3rem; font-size: 0.95rem; }
   #main-content { padding: 2rem 2rem 5rem; }

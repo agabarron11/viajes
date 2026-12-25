@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es" class="locked">
-  <head><style>html.locked body{visibility:hidden}</style><meta name="robots" content="noindex,nofollow"><script src="./gate.js?v=6"></script>
+  <head><style>html.locked body{visibility:hidden}</style><meta name="robots" content="noindex,nofollow"><script src="./gate.js?v=7"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#0b3b48">
@@ -15,10 +15,10 @@
     <link rel="preload" href="./assets/images/familia-costa-placeholder.png" as="image" fetchpriority="high">
     <link rel="stylesheet" href="./css/tokens.css">
     <link rel="stylesheet" href="./css/base.css">
-    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/layout.css?v=7">
     <link rel="stylesheet" href="./css/components.css">
     <link rel="stylesheet" href="./css/views.css">
-    <link rel="stylesheet" href="./css/responsive.css">
+    <link rel="stylesheet" href="./css/responsive.css?v=7">
   </head>
   <body>
     <a class="skip-link" href="#main-content">Saltar al contenido</a>
@@ -35,7 +35,6 @@
           </span>
         </a>
         <div class="topbar-actions">
-          <a class="change-trip" href="./elegir-viaje.html?v=6">Cambiar viaje</a>
           <span id="network-status" class="network-status" role="status" aria-live="polite"></span>
           <button id="install-button" class="icon-button install-trigger" type="button" hidden>
             <span aria-hidden="true">⇩</span>
@@ -63,10 +62,9 @@
       <div class="noscript">Esta guía necesita JavaScript para mostrar el itinerario y guardar tus notas.</div>
     </noscript>
     <style>
-      .change-trip {display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 12px;background:#0b3b48;color:white;border-radius:12px;font-weight:750;font-size:.78rem;text-decoration:none;white-space:nowrap}
-      @media(max-width:480px){.topbar{gap:7px;padding-inline:10px}.topbar-actions{gap:6px;flex-shrink:0}.brand{min-width:0;gap:7px}.brand strong{font-size:.74rem;overflow:hidden;text-overflow:ellipsis}.brand small{font-size:.66rem}.change-trip{padding:7px 9px;font-size:.7rem}.network-status{display:none}.brand img{width:32px;height:32px}}
+      @media(max-width:480px){.topbar{gap:7px;padding-inline:max(10px,env(safe-area-inset-left,0px)) max(10px,env(safe-area-inset-right,0px))}.topbar-actions{gap:6px;flex-shrink:0}.brand{min-width:0;gap:7px}.brand strong{font-size:.74rem;overflow:hidden;text-overflow:ellipsis}.brand small{font-size:.66rem}.network-status{display:none}.brand img{width:32px;height:32px}}
     </style>
     <script>const rememberSummer=()=>{if(!window.TROTAMUNDOS_AUTHORIZED)return;try { localStorage.setItem("familia-trotamundos:viaje-activo:v1","verano"); } catch {}};rememberSummer();window.addEventListener("pageshow",rememberSummer);</script>
-    <script type="module" src="./js/app.js?v=6"></script>
+    <script type="module" src="./js/app.js?v=7"></script>
   </body>
 </html>

@@ -29,6 +29,8 @@ export function renderMore(requestedDate) {
       <div><p class="page-eyebrow">Todo lo importante</p><h1>Más</h1><p>Vuelos, coche, diario, enlaces y cifras del viaje.</p></div>
     </header>
 
+    <section class="section" aria-label="Cambiar viaje"><a class="card link-card change-trip" href="./elegir-viaje.html?v=7"><span class="link-icon" aria-hidden="true">🌍</span><span><strong>Cambiar viaje</strong><br><span class="meta">Elegir otro viaje</span></span></a></section>
+
     <section aria-labelledby="flights-title">
       <div class="section-heading"><h2 id="flights-title">Vuelos</h2></div>
       <div class="grid grid-2">${tripData.flights.map(flightCard).join("")}</div>

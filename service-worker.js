@@ -1,11 +1,11 @@
-const CACHE_VERSION = "familia-trotamundos-launcher-v6";
+const CACHE_VERSION = "familia-trotamundos-launcher-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./elegir-viaje.html",
   "./acceso.html",
-  "./access.js?v=6",
-  "./gate.js?v=6",
+  "./access.js?v=7",
+  "./gate.js?v=7",
   "./entre-acantilados-y-mareas.html",
   "./selva-negra-2026/assets/colmar.jpg",
   "./manifest.webmanifest",
@@ -13,12 +13,12 @@ const APP_SHELL = [
   "./assets/images/familia-costa-placeholder.png",
   "./css/tokens.css",
   "./css/base.css",
-  "./css/layout.css",
+  "./css/layout.css?v=7",
   "./css/components.css",
   "./css/views.css",
-  "./css/responsive.css",
+  "./css/responsive.css?v=7",
   "./data/trip-data.js",
-  "./js/app.js?v=6",
+  "./js/app.js?v=7",
   "./js/router.js",
   "./js/store.js",
   "./js/components/navigation.js",
@@ -32,7 +32,7 @@ const APP_SHELL = [
   "./js/views/route-view.js",
   "./js/views/destinations-view.js",
   "./js/views/stays-view.js",
-  "./js/views/more-view.js"
+  "./js/views/more-view.js?v=7"
   ,"./js/views/install-view.js"
 ];
 
