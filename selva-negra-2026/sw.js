@@ -1,11 +1,11 @@
-const CACHE="trotamundos-alsacia-github-v5";
+const CACHE="trotamundos-alsacia-github-v6";
 const ROOT=new URL(self.registration.scope);
-const ASSETS=["./","./?v=5","./index.html","./style.css?v=5","./app.js?v=5","./data.js?v=5","./guide.js?v=5",...Array.from({length:7},(_,i)=>"./mapas/"+(25+i)+"-diciembre.csv"),"./manifest.webmanifest","./assets/icon.svg","./assets/icon.png",...["colmar","eguisheim","kaysersberg","riquewihr","strasbourg","freiburg","gengenbach","baden","heidelberg","mummelsee"].map(x=>"./assets/"+x+".jpg")];
+const ASSETS=["./","./?v=6","./index.html","./style.css?v=6","./app.js?v=6","./data.js?v=6","./guide.js?v=6","./guide-extra.js?v=6","../gate.js?v=6",...Array.from({length:7},(_,i)=>"./mapas/"+(25+i)+"-diciembre.csv"),"./manifest.webmanifest","./assets/icon.svg","./assets/icon.png",...["colmar","eguisheim","kaysersberg","riquewihr","strasbourg","freiburg","gengenbach","baden","heidelberg","mummelsee"].map(x=>"./assets/"+x+".jpg")];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(path=>new Request(new URL(path,ROOT),{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE&&k.startsWith("trotamundos-alsacia-github-")).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
   const request=event.request,url=new URL(request.url);
-  if(request.method!=="GET"||url.origin!==ROOT.origin||!url.pathname.startsWith(ROOT.pathname))return;
+  if(request.method!=="GET"||url.origin!==ROOT.origin||(!url.pathname.startsWith(ROOT.pathname)&&url.pathname!==new URL("../gate.js",ROOT).pathname))return;
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE);
     try{

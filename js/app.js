@@ -178,7 +178,7 @@ updateNetworkStatus();
 
 if (!store.welcomed) {
   welcome.innerHTML = renderWelcome();
-  const back = document.createElement("a"); back.href="./elegir-viaje.html?v=5"; back.textContent="Cambiar viaje"; back.className="change-trip"; back.style.cssText="position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:200"; welcome.append(back);
+  const back = document.createElement("a"); back.href="./elegir-viaje.html?v=6"; back.textContent="Cambiar viaje"; back.className="change-trip"; back.style.cssText="position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:200"; welcome.append(back);
   welcome.hidden = false;
   document.body.style.overflow = "hidden";
 }

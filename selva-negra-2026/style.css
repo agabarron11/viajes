@@ -13,3 +13,5 @@
 .change-trip{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border:1px solid #c8d6cc;border-radius:12px;color:var(--deep);background:#fff;text-decoration:none;font-size:.83rem;font-weight:750;white-space:nowrap}
 .change-trip:hover{background:#e5eee3}
 @media(max-width:740px){.topbar{gap:8px;padding-inline:10px}.change-trip{padding:7px 8px;font-size:.72rem;min-height:36px}.mobile-brand{min-width:0;flex:1}.mobile-brand b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top-action{flex-shrink:0;padding:7px 8px}}
+
+.guide-depth{font-size:.98rem;line-height:1.75;color:#28443e;margin:.9rem 0 1.05rem}.guide-stop p.guide-depth{max-width:76ch}

@@ -40,3 +40,11 @@ El proyecto es compatible con GitHub Pages y no requiere una compilación. La na
 ## Datos pendientes
 
 La interfaz identifica claramente los campos todavía no confirmados. Se completan únicamente desde `data/trip-data.js`, sin modificar HTML, CSS o módulos de interfaz.
+
+## Selección de viaje y acceso de cortesía
+
+La portada de la aplicación es `index.html`; `elegir-viaje.html` abre el selector sin redirigir al último viaje. La guía de verano mantiene sus claves de almacenamiento originales, y la guía de Navidad permanece en `selva-negra-2026/`. El selector utiliza una clave distinta.
+
+Desde la versión 6, las cuatro entradas de la interfaz requieren una contraseña y recuerdan el acceso por 90 días en el almacenamiento local. El código contiene exclusivamente un verificador PBKDF2 con sal, no la contraseña. Esta barrera es de cortesía: GitHub Pages es hosting estático público y ningún archivo queda protegido frente a quien visite su URL o inspeccione el código. Los datos no están cifrados ni se autentica al usuario en el servidor. No debe utilizarse para almacenar información privada o credenciales reutilizadas.
+
+Los service workers cachean por ámbito y versión para evitar que una guía responda con el HTML de otra. `selva-negra-2026/guide-extra.js` contiene la ampliación de contexto y de las 125 paradas, sin modificar los identificadores, las rutas ni los datos de viaje.

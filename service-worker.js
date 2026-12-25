@@ -1,8 +1,11 @@
-const CACHE_VERSION = "familia-trotamundos-launcher-v5";
+const CACHE_VERSION = "familia-trotamundos-launcher-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./elegir-viaje.html",
+  "./acceso.html",
+  "./access.js?v=6",
+  "./gate.js?v=6",
   "./entre-acantilados-y-mareas.html",
   "./selva-negra-2026/assets/colmar.jpg",
   "./manifest.webmanifest",
@@ -15,7 +18,7 @@ const APP_SHELL = [
   "./css/views.css",
   "./css/responsive.css",
   "./data/trip-data.js",
-  "./js/app.js?v=5",
+  "./js/app.js?v=6",
   "./js/router.js",
   "./js/store.js",
   "./js/components/navigation.js",
@@ -72,6 +75,7 @@ self.addEventListener("fetch", event => {
       if (request.mode === "navigate") {
         // Only the two exact selector paths may resolve to the main selector.
         if (relative === "" || relative === "index.html") return await cache.match(absolute("./index.html")) || Response.error();
+        if (relative === "acceso.html") return await cache.match(absolute("./acceso.html")) || Response.error();
         if (relative === "elegir-viaje.html") return await cache.match(absolute("./elegir-viaje.html")) || Response.error();
         if (relative === "entre-acantilados-y-mareas.html") return await cache.match(absolute("./entre-acantilados-y-mareas.html")) || Response.error();
       }
