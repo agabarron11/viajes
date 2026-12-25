@@ -1,5 +1,22 @@
-const CACHE="trotamundos-alsacia-github-v4";
-const ASSETS=["./","./?v=4","./index.html","./style.css?v=4","./app.js?v=4","./data.js?v=4","./guide.js?v=4",...Array.from({length:7},(_,i)=>"./mapas/"+(25+i)+"-diciembre.csv"),"./manifest.webmanifest","./assets/icon.svg","./assets/icon.png",...["colmar","eguisheim","kaysersberg","riquewihr","strasbourg","freiburg","gengenbach","baden","heidelberg","mummelsee"].map(x=>"./assets/"+x+".jpg")];
-self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(path=>new Request(new URL(path,self.registration.scope),{cache:"reload"})))).then(()=>self.skipWaiting())));
+const CACHE="trotamundos-alsacia-github-v5";
+const ROOT=new URL(self.registration.scope);
+const ASSETS=["./","./?v=5","./index.html","./style.css?v=5","./app.js?v=5","./data.js?v=5","./guide.js?v=5",...Array.from({length:7},(_,i)=>"./mapas/"+(25+i)+"-diciembre.csv"),"./manifest.webmanifest","./assets/icon.svg","./assets/icon.png",...["colmar","eguisheim","kaysersberg","riquewihr","strasbourg","freiburg","gengenbach","baden","heidelberg","mummelsee"].map(x=>"./assets/"+x+".jpg")];
+self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(path=>new Request(new URL(path,ROOT),{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE&&k.startsWith("trotamundos-alsacia-github-")).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener("fetch",event=>{if(event.request.method!=="GET"||!event.request.url.startsWith(self.registration.scope))return;event.respondWith(fetch(event.request,{cache:"no-cache"}).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(c=>c.put(event.request,copy)).catch(()=>{})}return response}).catch(async()=>await (await caches.open(CACHE)).match(event.request)|| (event.request.mode==="navigate"?await (await caches.open(CACHE)).match("./index.html"):Response.error())))});
+self.addEventListener("fetch",event=>{
+  const request=event.request,url=new URL(request.url);
+  if(request.method!=="GET"||url.origin!==ROOT.origin||!url.pathname.startsWith(ROOT.pathname))return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE);
+    try{
+      const response=await fetch(request,{cache:"no-cache"});
+      if(response.ok)await cache.put(request,response.clone()).catch(()=>{});
+      return response;
+    }catch{
+      const stored=await cache.match(request)||await cache.match(request,{ignoreSearch:true});
+      if(stored)return stored;
+      if(request.mode==="navigate"&&(url.pathname===ROOT.pathname||url.pathname===ROOT.pathname+"index.html"))return await cache.match(new URL("./index.html",ROOT))||Response.error();
+      return Response.error();
+    }
+  })());
+});

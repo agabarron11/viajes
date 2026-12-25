@@ -129,6 +129,7 @@ document.addEventListener("change", (event) => {
 });
 
 document.addEventListener("click", (event) => {
+  if (event.target.closest(".change-trip")) { const diary = view.querySelector("[data-diary]"); if (diary && diaryTimer) { clearTimeout(diaryTimer); store.setDiary(diary.dataset.date,diary.value); } }
   const start = event.target.closest("[data-start-trip]");
   if (start) {
     store.setWelcomed();
@@ -177,6 +178,7 @@ updateNetworkStatus();
 
 if (!store.welcomed) {
   welcome.innerHTML = renderWelcome();
+  const back = document.createElement("a"); back.href="./elegir-viaje.html?v=5"; back.textContent="Cambiar viaje"; back.className="change-trip"; back.style.cssText="position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:200"; welcome.append(back);
   welcome.hidden = false;
   document.body.style.overflow = "hidden";
 }
@@ -188,7 +190,7 @@ window.setInterval(() => store.syncChecklists(), 30000);
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
     try {
-      const registration = await navigator.serviceWorker.register("./service-worker.js");
+      const registration = await navigator.serviceWorker.register("./service-worker.js",{updateViaCache:"none"});
       registration.addEventListener("updatefound", () => {
         const worker = registration.installing;
         worker?.addEventListener("statechange", () => {

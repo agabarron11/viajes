@@ -1,15 +1,18 @@
 {
-  "name": "Familia Trotamundos · Entre acantilados y mareas",
+  "name": "Familia Trotamundos · Mis viajes",
   "short_name": "Trotamundos",
-  "description": "Guía familiar offline para recorrer Normandía, Bretaña y el valle del Loira.",
-  "start_url": "./#/inicio",
+  "description": "Todas nuestras aventuras, con una guía para cada viaje.",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f5f1e8",
-  "theme_color": "#0b3b48",
+  "background_color": "#f8f6ef",
+  "theme_color": "#193d3b",
   "lang": "es",
-  "categories": ["travel", "lifestyle"],
+  "categories": [
+    "travel",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "./assets/icons/app-icon.png",
@@ -17,5 +20,6 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "id": "./"
 }

@@ -1,7 +1,10 @@
-const CACHE_VERSION = "familia-trotamundos-v8";
+const CACHE_VERSION = "familia-trotamundos-launcher-v5";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./elegir-viaje.html",
+  "./entre-acantilados-y-mareas.html",
+  "./selva-negra-2026/assets/colmar.jpg",
   "./manifest.webmanifest",
   "./assets/icons/app-icon.png",
   "./assets/images/familia-costa-placeholder.png",
@@ -12,7 +15,7 @@ const APP_SHELL = [
   "./css/views.css",
   "./css/responsive.css",
   "./data/trip-data.js",
-  "./js/app.js",
+  "./js/app.js?v=5",
   "./js/router.js",
   "./js/store.js",
   "./js/components/navigation.js",
@@ -30,49 +33,49 @@ const APP_SHELL = [
   ,"./js/views/install-view.js"
 ];
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_VERSION).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
+const root = new URL(self.registration.scope);
+const absolute = path => new URL(path, root).href;
+self.addEventListener("install", event => {
+  event.waitUntil(caches.open(CACHE_VERSION).then(cache =>
+    cache.addAll(APP_SHELL.map(path => new Request(absolute(path), {cache: "reload"})))
+  ).then(() => self.skipWaiting()));
 });
 
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_VERSION).map((key) => caches.delete(key))))
-      .then(() => self.clients.claim())
-  );
+self.addEventListener("activate", event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key =>
+    key !== CACHE_VERSION && (/^familia-trotamundos-v\d+$/.test(key) || key.startsWith("familia-trotamundos-launcher-"))
+  ).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
 
-self.addEventListener("message", (event) => {
+self.addEventListener("message", event => {
   if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
 });
 
-self.addEventListener("fetch", (event) => {
+self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
-
-  if (url.origin !== self.location.origin) return;
-
-  if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
-          return response;
-        })
-        .catch(() => caches.match(request).then((cached) => cached ?? caches.match("./index.html")))
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(request).then((cached) => cached ?? fetch(request).then((response) => {
-      if (response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
-      }
+  if (url.origin !== root.origin || !url.pathname.startsWith(root.pathname)) return;
+  const relative = url.pathname.slice(root.pathname.length);
+  // The winter guide has its own narrower service worker. Never serve summer HTML for its URLs.
+  if (relative.startsWith("selva-negra-2026/") && relative !== "selva-negra-2026/assets/colmar.jpg") return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_VERSION);
+    try {
+      const response = await fetch(request, {cache: "no-cache"});
+      if (!response.ok) return response;
+      await cache.put(request, response.clone()).catch(() => {});
       return response;
-    }))
-  );
+    } catch {
+      const stored = await cache.match(request) || await cache.match(request, {ignoreSearch:true});
+      if (stored) return stored;
+      if (request.mode === "navigate") {
+        // Only the two exact selector paths may resolve to the main selector.
+        if (relative === "" || relative === "index.html") return await cache.match(absolute("./index.html")) || Response.error();
+        if (relative === "elegir-viaje.html") return await cache.match(absolute("./elegir-viaje.html")) || Response.error();
+        if (relative === "entre-acantilados-y-mareas.html") return await cache.match(absolute("./entre-acantilados-y-mareas.html")) || Response.error();
+      }
+      return Response.error();
+    }
+  })());
 });
